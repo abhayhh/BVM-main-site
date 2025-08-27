@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | BVM Digital Craftsmanship</title>
+    
+    <!-- Favicon and Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%239333ea;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23c81d55;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='url(%23grad1)'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='bold' text-anchor='middle' fill='white'%3EBVM%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%239333ea;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23c81d55;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='10' y='10' width='160' height='160' rx='30' fill='url(%23grad1)'/%3E%3Ctext x='90' y='110' font-family='Arial,sans-serif' font-size='48' font-weight='bold' text-anchor='middle' fill='white'%3EBVM%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#9333ea">
+    <meta name="msapplication-TileColor" content="#9333ea">
+    <meta name="msapplication-TileImage" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%239333ea;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23c81d55;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='128' height='128' rx='24' fill='url(%23grad1)'/%3E%3Ctext x='72' y='88' font-family='Arial,sans-serif' font-size='36' font-weight='bold' text-anchor='middle' fill='white'%3EBVM%3C/text%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Lucide Icons & GSAP -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        /* Ensure all elements are visible on About page */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--color-text) !important;
+        }
+        
+        p {
+            color: var(--color-text-secondary) !important;
+        }
+        
+        /* Ensure cards are visible */
+        .card {
+            background-color: var(--color-surface) !important;
+            border: 1px solid var(--color-border) !important;
+            min-height: 200px;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+        
+        /* Ensure grid sections are visible */
+        .grid {
+            display: grid !important;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+        }
+        
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+        }
+        
+        /* Award year styling */
+        .award-year {
+            background: rgba(147, 51, 234, 0.1);
+            color: var(--color-accent-purple);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        /* CRITICAL: Multiple visibility fallback mechanisms (CORRECTED) */
+        .section,
+        .section-header,
+        .section-header h2,
+        .section-header p {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        /* Preserve proper display properties for layout elements */
+        .grid {
+            display: grid !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        /* Cards should inherit proper styling from shared CSS but be visible */
+        .card {
+            opacity: 1 !important;
+            visibility: visible !important;
+            /* Let the card inherit display properties from styles.css */
+        }
+        
+        /* Remove conflicting display rules - let natural CSS flow work */
+        
+        /* Grid items visibility */
+        .grid > div {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        /* Award items */
+        .award-item {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        /* Force visibility for specific sections while preserving layout */
+        section[style*="background-color: var(--color-surface)"] .card,
+        section .grid .card,
+        .grid-2 .card,
+        .grid-3 .card,
+        .grid-4 .card {
+            opacity: 1 !important;
+            visibility: visible !important;
+            transform: none !important;
+        }
+        
+        /* Emergency CSS overrides for mission, vision, values, and journey sections */
+        .section .container .section-header,
+        .section .container .section-header h2,
+        .section .container .section-header p {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        .section .container .grid {
+            opacity: 1 !important;
+            visibility: visible !important;
+            display: grid !important;
+        }
+        
+        .section .container .grid .card {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        
+        /* Team member images */
+        .card img {
+            display: block !important;
+        }
+        
+        /* Fix card layout and text alignment */
+        .card {
+            background-color: var(--color-surface) !important;
+            border: 1px solid var(--color-border) !important;
+            border-radius: var(--border-radius-md) !important;
+            padding: 40px !important;
+            height: 100% !important;
+        }
+        
+        .text-center {
+            text-align: center !important;
+        }
+        
+        /* Ensure proper spacing in cards */
+        .card h3, .card h4 {
+            margin-bottom: 16px !important;
+        }
+        
+        .card p {
+            line-height: 1.6 !important;
+            margin-bottom: 16px !important;
+        }
+        
+        .card p:last-child {
+            margin-bottom: 0 !important;
+        }
+        
+        /* Card icon styling */
+        .card-icon {
+            color: var(--color-accent-purple) !important;
+            margin-bottom: 24px !important;
+            display: inline-block !important;
+        }
+        
+        /* Ensure grid gaps are proper */
+        .grid {
+            gap: 40px !important;
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+        }
+        
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+        }
+        
+        /* --- CREATIVE LOGO STYLES --- */
+        .logo { 
+            font-family: var(--font-primary); 
+            font-weight: 800; 
+            font-size: 28px; 
+            letter-spacing: -1px; 
+            opacity: 0;
+            position: relative;
+            display: inline-block;
+            padding: 4px 0;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            text-decoration: none;
+        }
+        
+        .logo:hover {
+            transform: translateY(-1px);
+        }
+        
+        .logo-text {
+            background: linear-gradient(135deg, 
+                #9333ea 0%, 
+                #c81d55 50%, 
+                #3b82f6 100%);
+            background-size: 200% 200%;
+            animation: gradientFlow 4s ease-in-out infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(147, 51, 234, 0.3));
+        }
+        
+        .logo-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, 
+                rgba(147, 51, 234, 0.4), 
+                rgba(200, 29, 85, 0.4), 
+                rgba(59, 130, 246, 0.4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        @keyframes gradientFlow {
+            0%, 100% { 
+                background-position: 0% 50%; 
+                filter: drop-shadow(0 0 20px rgba(147, 51, 234, 0.3));
+            }
+            33% { 
+                background-position: 50% 0%; 
+                filter: drop-shadow(0 0 25px rgba(200, 29, 85, 0.4));
+            }
+            66% { 
+                background-position: 100% 50%; 
+                filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.3));
+            }
+        }
+        
+        @keyframes glow {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.6;
+                transform: scale(1.02);
+            }
+        }
+        
+        /* Enhanced Mobile Responsiveness */
+        @media (max-width: 1024px) {
+            .grid-2 { grid-template-columns: 1fr; gap: 60px; }
+            .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+            .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .section-header {
+                margin-bottom: 40px;
+            }
+            
+            .section-header h2 {
+                font-size: clamp(2rem, 6vw, 2.5rem);
+            }
+            
+            .section-header p {
+                font-size: 16px;
+            }
+            
+            /* Story Section Mobile */
+            .grid.grid-2[style*="gap: 80px"] {
+                gap: 40px !important;
+            }
+            
+            .grid.grid-2 img {
+                height: 300px !important;
+            }
+            
+            /* Timeline Mobile Optimization */
+            div[style*="padding-left: 60px"] {
+                padding-left: 30px !important;
+            }
+            
+            div[style*="left: 30px"] {
+                left: 15px !important;
+            }
+            
+            div[style*="left: -45px"] {
+                left: -23px !important;
+                width: 20px !important;
+                height: 20px !important;
+                font-size: 10px !important;
+            }
+            
+            div[style*="padding: 32px"] {
+                padding: 24px 16px !important;
+                border-radius: 12px !important;
+            }
+            
+            /* Team Grid Mobile */
+            .card.text-center img {
+                width: 100px !important;
+                height: 100px !important;
+                margin-bottom: 16px !important;
+            }
+            
+            .card.text-center h4 {
+                font-size: 18px;
+            }
+            
+            .card.text-center p {
+                font-size: 14px;
+            }
+            
+            /* Stats Mobile */
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 20px;
+            }
+            
+            .card h3[style*="font-size: 3rem"] {
+                font-size: 2.5rem !important;
+            }
+            
+            .card h4 {
+                font-size: 16px;
+            }
+            
+            .card p {
+                font-size: 13px;
+            }
+            
+            /* Awards Slider Mobile */
+            .awards-slider {
+                animation-duration: 40s;
+            }
+            
+            .award-item {
+                min-width: 200px;
+                padding: 20px 16px;
+                margin-right: 20px;
+            }
+            
+            .award-item h4 {
+                font-size: 16px;
+                margin-bottom: 8px;
+            }
+            
+            .award-item p {
+                font-size: 13px;
+                margin-bottom: 8px;
+            }
+            
+            /* Success Stories Mobile */
+            div[style*="max-width: 800px"] {
+                padding-left: 40px !important;
+            }
+            
+            div[style*="padding: 40px"] {
+                padding: 30px 20px !important;
+                border-radius: 16px !important;
+            }
+            
+            div[style*="display: flex"][style*="margin-bottom: 24px"] {
+                flex-direction: column;
+                text-align: center;
+                margin-bottom: 20px !important;
+            }
+            
+            div[style*="margin-right: 16px"] {
+                margin-right: 0 !important;
+                margin-bottom: 12px;
+            }
+            
+            div[style*="grid-template-columns: 1fr 1fr 1fr"] {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 12px !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .section {
+                padding: 40px 0;
+            }
+            
+            .section-header {
+                margin-bottom: 30px;
+            }
+            
+            .section-header h2 {
+                font-size: clamp(1.75rem, 7vw, 2rem);
+            }
+            
+            .section-header p {
+                font-size: 15px;
+            }
+            
+            /* Ultra-mobile adjustments */
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 20px 16px;
+            }
+            
+            .card h3,
+            .card h4 {
+                font-size: 16px;
+            }
+            
+            .card p {
+                font-size: 13px;
+            }
+            
+            /* Ultra-mobile Timeline */
+            div[style*="padding-left: 60px"] {
+                padding-left: 25px !important;
+            }
+            
+            div[style*="left: 30px"] {
+                left: 12px !important;
+            }
+            
+            div[style*="padding: 32px"] {
+                padding: 20px 12px !important;
+            }
+            
+            /* Ultra-mobile Team */
+            .card.text-center img {
+                width: 80px !important;
+                height: 80px !important;
+                margin-bottom: 12px !important;
+            }
+            
+            /* Ultra-mobile Stats */
+            .grid-4 {
+                grid-template-columns: 1fr !important;
+                gap: 16px;
+            }
+            
+            .card h3[style*="font-size: 3rem"] {
+                font-size: 2rem !important;
+                margin-bottom: 12px !important;
+            }
+            
+            /* Ultra-mobile Awards */
+            .award-item {
+                min-width: 180px;
+                padding: 16px 12px;
+                margin-right: 16px;
+            }
+            
+            .award-item h4 {
+                font-size: 14px;
+            }
+            
+            .award-item p {
+                font-size: 12px;
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .card:hover {
+                transform: none;
+            }
+            
+            .card:active {
+                transform: scale(0.98);
+                transition: transform 0.1s ease;
+            }
+        }
+        
+        /* Landscape orientation on mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .section {
+                padding: 40px 0;
+            }
+            
+            .breadcrumb {
+                padding: 100px 0 30px;
+            }
+            
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+<body class="is-loading">
+
+    <div class="preloader">
+        <div class="preloader-text">BVM</div>
+    </div>
+
+    <div class="cursor"></div>
+    
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle cursor-grow" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" class="theme-icon sun-icon"></i>
+        <i data-lucide="moon" class="theme-icon moon-icon"></i>
+    </div>
+    
+    <header class="main-header">
+        <div class="container navbar">
+            <a href="index.html" class="logo cursor-grow">
+                <span class="logo-text" data-text="BVM">BVM</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="cursor-grow">Home</a>
+                <a href="about.html" class="cursor-grow active">About</a>
+                <a href="services.html" class="cursor-grow">Services</a>
+                <a href="projects.html" class="cursor-grow">Projects</a>
+                <a href="contact.html" class="cursor-grow">Contact</a>
+            </nav>
+            <div class="mobile-menu-toggle cursor-grow">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <main>
+        <!-- Breadcrumb Hero -->
+        <section class="breadcrumb">
+            <div class="container">
+                <nav class="breadcrumb-nav">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>About Us</span>
+                </nav>
+                <h1>About BVM</h1>
+                <p>Passionate digital craftspeople dedicated to creating exceptional experiences that drive meaningful results for ambitious brands and companies worldwide.</p>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-2" style="align-items: center; gap: 80px;">
+                    <div>
+                        <h2 style="margin-bottom: 30px; color: var(--color-text);">Our Story</h2>
+                        <p style="font-size: 18px; line-height: 1.8; margin-bottom: 24px; color: var(--color-text-secondary);">
+                            Founded in 2020, BVM began as a vision to bridge the gap between cutting-edge technology and exceptional design. We believed that digital experiences could be more than just functional—they could be transformative.
+                        </p>
+                        <p style="font-size: 18px; line-height: 1.8; margin-bottom: 24px; color: var(--color-text-secondary);">
+                            What started as a small team of passionate designers and developers has grown into a full-service digital agency. Today, we work with startups, established companies, and enterprises to create digital products that not only meet their goals but exceed their wildest expectations.
+                        </p>
+                        <p style="font-size: 18px; line-height: 1.8; color: var(--color-text-secondary);">
+                            Every project we take on is an opportunity to push boundaries, challenge conventions, and create something truly remarkable. We don't just build websites and apps—we craft digital experiences that leave lasting impressions.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" 
+                             alt="BVM Team" 
+                             style="width: 100%; height: 400px; object-fit: cover; border-radius: var(--border-radius-lg); box-shadow: var(--shadow-lg);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="section" style="background-color: var(--color-surface);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Mission & Vision</h2>
+                </div>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i data-lucide="target" size="40"></i>
+                        </div>
+                        <h3 style="color: var(--color-text);">Our Mission</h3>
+                        <p style="color: var(--color-text-secondary);">To empower businesses through exceptional digital experiences that drive growth, enhance user engagement, and create lasting competitive advantages in an increasingly digital world.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i data-lucide="eye" size="40"></i>
+                        </div>
+                        <h3 style="color: var(--color-text);">Our Vision</h3>
+                        <p style="color: var(--color-text-secondary);">To be the global leader in digital craftsmanship, setting new standards for innovation, quality, and impact in the digital design and development industry.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Values -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Core Values</h2>
+                    <p>These principles guide every decision we make and every project we deliver</p>
+                </div>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="card-icon">
+                            <i data-lucide="gem" size="36"></i>
+                        </div>
+                        <h4 style="color: var(--color-text);">Excellence</h4>
+                        <p style="color: var(--color-text-secondary);">We pursue perfection in every pixel, every line of code, and every interaction. Quality is never negotiable.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i data-lucide="lightbulb" size="36"></i>
+                        </div>
+                        <h4 style="color: var(--color-text);">Innovation</h4>
+                        <p style="color: var(--color-text-secondary);">We stay ahead of trends and technologies, constantly pushing boundaries to deliver cutting-edge solutions.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i data-lucide="users" size="36"></i>
+                        </div>
+                        <h4 style="color: var(--color-text);">Collaboration</h4>
+                        <p style="color: var(--color-text-secondary);">We believe the best results come from working closely with our clients as true partners in success.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i data-lucide="shield-check" size="36"></i>
+                        </div>
+                        <h4 style="color: var(--color-text);">Integrity</h4>
+                        <p style="color: var(--color-text-secondary);">We're transparent, honest, and reliable in all our communications and project deliveries.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i data-lucide="zap" size="36"></i>
+                        </div>
+                        <h4 style="color: var(--color-text);">Agility</h4>
+                        <p style="color: var(--color-text-secondary);">We adapt quickly to changing requirements and market conditions while maintaining quality standards.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <i data-lucide="heart" size="36"></i>
+                        </div>
+                        <h4 style="color: var(--color-text);">Passion</h4>
+                        <p style="color: var(--color-text-secondary);">We love what we do, and it shows in every project we deliver and every relationship we build.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="section" style="background-color: var(--color-surface);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Meet Our Team</h2>
+                    <p>The talented individuals behind BVM's success</p>
+                </div>
+                <div class="grid grid-3">
+                    <div class="card text-center">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1887&auto=format&fit=crop" 
+                             alt="Alex Rodriguez" 
+                             style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 24px;">
+                        <h4 style="color: var(--color-text);">Alex Rodriguez</h4>
+                        <p style="color: var(--color-accent-purple); margin-bottom: 16px;">Founder & Creative Director</p>
+                        <p style="color: var(--color-text-secondary);">With 12+ years in digital design, Alex leads our creative vision and ensures every project reflects our commitment to excellence.</p>
+                    </div>
+                    <div class="card text-center">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?q=80&w=1887&auto=format&fit=crop" 
+                             alt="Sarah Chen" 
+                             style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 24px;">
+                        <h4 style="color: var(--color-text);">Sarah Chen</h4>
+                        <p style="color: var(--color-accent-purple); margin-bottom: 16px;">Lead UX Designer</p>
+                        <p style="color: var(--color-text-secondary);">Sarah specializes in creating intuitive user experiences that delight users and drive business results through thoughtful design.</p>
+                    </div>
+                    <div class="card text-center">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=1887&auto=format&fit=crop" 
+                             alt="Marcus Johnson" 
+                             style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 24px;">
+                        <h4 style="color: var(--color-text);">Marcus Johnson</h4>
+                        <p style="color: var(--color-accent-purple); margin-bottom: 16px;">Lead Developer</p>
+                        <p style="color: var(--color-text-secondary);">Marcus brings ideas to life with clean, efficient code and ensures our digital products perform flawlessly across all platforms.</p>
+                    </div>
+                    <div class="card text-center">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=1887&auto=format&fit=crop" 
+                             alt="Emma Williams" 
+                             style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 24px;">
+                        <h4 style="color: var(--color-text);">Emma Williams</h4>
+                        <p style="color: var(--color-accent-purple); margin-bottom: 16px;">Brand Strategist</p>
+                        <p style="color: var(--color-text-secondary);">Emma helps our clients define and express their brand identity through compelling visual storytelling and strategic thinking.</p>
+                    </div>
+                    <div class="card text-center">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1887&auto=format&fit=crop" 
+                             alt="David Kim" 
+                             style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 24px;">
+                        <h4 style="color: var(--color-text);">David Kim</h4>
+                        <p style="color: var(--color-accent-purple); margin-bottom: 16px;">Full-Stack Developer</p>
+                        <p style="color: var(--color-text-secondary);">David specializes in building scalable web applications and ensuring seamless integration between design and functionality.</p>
+                    </div>
+                    <div class="card text-center">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1887&auto=format&fit=crop" 
+                             alt="Lisa Park" 
+                             style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 24px;">
+                        <h4 style="color: var(--color-text);">Lisa Park</h4>
+                        <p style="color: var(--color-accent-purple); margin-bottom: 16px;">Project Manager</p>
+                        <p style="color: var(--color-text-secondary);">Lisa ensures every project runs smoothly, on time, and exceeds client expectations through meticulous planning and communication.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Stats -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>BVM by the Numbers</h2>
+                    <p>Our track record speaks for itself</p>
+                </div>
+                <div class="grid grid-4">
+                    <div class="card text-center">
+                        <h3 style="font-size: 3rem; color: var(--color-accent-purple); margin-bottom: 16px;">150+</h3>
+                        <h4 style="color: var(--color-text);">Projects Completed</h4>
+                        <p style="color: var(--color-text-secondary);">Successful digital products delivered across various industries and platforms.</p>
+                    </div>
+                    <div class="card text-center">
+                        <h3 style="font-size: 3rem; color: var(--color-accent-red); margin-bottom: 16px;">98%</h3>
+                        <h4 style="color: var(--color-text);">Client Satisfaction</h4>
+                        <p style="color: var(--color-text-secondary);">Our clients love working with us and often return for additional projects.</p>
+                    </div>
+                    <div class="card text-center">
+                        <h3 style="font-size: 3rem; color: var(--color-accent-blue); margin-bottom: 16px;">4.9★</h3>
+                        <h4 style="color: var(--color-text);">Average Rating</h4>
+                        <p style="color: var(--color-text-secondary);">Consistently high ratings from clients across all major review platforms.</p>
+                    </div>
+                    <div class="card text-center">
+                        <h3 style="font-size: 3rem; color: var(--color-accent-green); margin-bottom: 16px;">50+</h3>
+                        <h4 style="color: var(--color-text);">Team Members</h4>
+                        <p style="color: var(--color-text-secondary);">Talented designers, developers, and strategists working together globally.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Journey Timeline -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Journey</h2>
+                    <p>Milestones that shaped our evolution into a leading digital agency</p>
+                </div>
+                <div style="max-width: 800px; margin: 0 auto; position: relative; padding-left: 60px;">
+                    <!-- Timeline Line -->
+                    <div style="position: absolute; left: 30px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--color-accent-purple), var(--color-accent-red));"></div>
+                    
+                    <!-- Timeline Items -->
+                    <div style="margin-bottom: 60px; position: relative;">
+                        <div style="position: absolute; left: -45px; top: 0; width: 30px; height: 30px; background: var(--color-accent-purple); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px;">20</div>
+                        <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 32px; border-radius: 16px;">
+                            <h3 style="color: var(--color-text); margin-bottom: 8px;">The Beginning</h3>
+                            <p style="color: var(--color-accent-purple); font-size: 14px; font-weight: 600; margin-bottom: 16px;">2020</p>
+                            <p style="color: var(--color-text-secondary); line-height: 1.6;">Founded BVM with a vision to revolutionize digital experiences. Started with just 3 passionate designers and developers working from a small studio.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 60px; position: relative;">
+                        <div style="position: absolute; left: -45px; top: 0; width: 30px; height: 30px; background: var(--color-accent-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px;">21</div>
+                        <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 32px; border-radius: 16px;">
+                            <h3 style="color: var(--color-text); margin-bottom: 8px;">First Major Success</h3>
+                            <p style="color: var(--color-accent-red); font-size: 14px; font-weight: 600; margin-bottom: 16px;">2021</p>
+                            <p style="color: var(--color-text-secondary); line-height: 1.6;">Launched our first enterprise project for a Fortune 500 company. The success led to 300% revenue growth and recognition in the industry.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 60px; position: relative;">
+                        <div style="position: absolute; left: -45px; top: 0; width: 30px; height: 30px; background: var(--color-accent-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px;">22</div>
+                        <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 32px; border-radius: 16px;">
+                            <h3 style="color: var(--color-text); margin-bottom: 8px;">Team Expansion</h3>
+                            <p style="color: var(--color-accent-blue); font-size: 14px; font-weight: 600; margin-bottom: 16px;">2022</p>
+                            <p style="color: var(--color-text-secondary); line-height: 1.6;">Expanded to a team of 25+ specialists. Opened our second office and started working with international clients across 15 countries.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 60px; position: relative;">
+                        <div style="position: absolute; left: -45px; top: 0; width: 30px; height: 30px; background: var(--color-accent-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px;">23</div>
+                        <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 32px; border-radius: 16px;">
+                            <h3 style="color: var(--color-text); margin-bottom: 8px;">Industry Recognition</h3>
+                            <p style="color: var(--color-accent-green); font-size: 14px; font-weight: 600; margin-bottom: 16px;">2023</p>
+                            <p style="color: var(--color-text-secondary); line-height: 1.6;">Won multiple industry awards including 'Best Digital Agency' and 'Innovation in Design'. Completed 100+ successful projects.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="position: relative;">
+                        <div style="position: absolute; left: -45px; top: 0; width: 30px; height: 30px; background: linear-gradient(45deg, var(--color-accent-purple), var(--color-accent-red)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px;">24</div>
+                        <div style="background: var(--color-surface); border: 1px solid var(--color-border); padding: 32px; border-radius: 16px;">
+                            <h3 style="color: var(--color-text); margin-bottom: 8px;">Global Leadership</h3>
+                            <p style="color: var(--color-accent-purple); font-size: 14px; font-weight: 600; margin-bottom: 16px;">2024</p>
+                            <p style="color: var(--color-text-secondary); line-height: 1.6;">Established as a global leader in digital craftsmanship with 50+ team members, serving clients in 25+ countries with cutting-edge solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Success Stories -->
+        <section class="section" style="background-color: var(--color-surface);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Client Success Stories</h2>
+                    <p>Real results that speak louder than words</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px;">
+                    <div style="background: var(--color-background); border: 1px solid var(--color-border); padding: 40px; border-radius: 20px;">
+                        <div style="display: flex; align-items: center; margin-bottom: 24px;">
+                            <div style="background: linear-gradient(135deg, var(--color-accent-purple), var(--color-accent-red)); border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <i data-lucide="trending-up" size="24" style="color: white;"></i>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--color-text); margin-bottom: 4px;">TechCorp Solutions</h3>
+                                <p style="color: var(--color-accent-purple); font-size: 14px; font-weight: 600;">SaaS Platform Redesign</p>
+                            </div>
+                        </div>
+                        <p style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 24px;">"BVM transformed our outdated platform into a modern, intuitive experience. User engagement increased by 300% and our conversion rate doubled within 3 months."</p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; text-align: center;">
+                            <div>
+                                <div style="color: var(--color-accent-green); font-size: 24px; font-weight: 700;">300%</div>
+                                <div style="color: var(--color-text-secondary); font-size: 12px;">Engagement</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--color-accent-blue); font-size: 24px; font-weight: 700;">2x</div>
+                                <div style="color: var(--color-text-secondary); font-size: 12px;">Conversion</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--color-accent-red); font-size: 24px; font-weight: 700;">45%</div>
+                                <div style="color: var(--color-text-secondary); font-size: 12px;">Revenue</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--color-background); border: 1px solid var(--color-border); padding: 40px; border-radius: 20px;">
+                        <div style="display: flex; align-items: center; margin-bottom: 24px;">
+                            <div style="background: linear-gradient(135deg, var(--color-accent-red), var(--color-accent-blue)); border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                                <i data-lucide="shopping-cart" size="24" style="color: white;"></i>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--color-text); margin-bottom: 4px;">RetailMax</h3>
+                                <p style="color: var(--color-accent-red); font-size: 14px; font-weight: 600;">E-commerce Platform</p>
+                            </div>
+                        </div>
+                        <p style="color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 24px;">"The new e-commerce platform exceeded all expectations. Sales increased by 250% and customer satisfaction scores reached an all-time high."</p>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; text-align: center;">
+                            <div>
+                                <div style="color: var(--color-accent-green); font-size: 24px; font-weight: 700;">250%</div>
+                                <div style="color: var(--color-text-secondary); font-size: 12px;">Sales</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--color-accent-blue); font-size: 24px; font-weight: 700;">95%</div>
+                                <div style="color: var(--color-text-secondary); font-size: 12px;">Satisfaction</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--color-accent-red); font-size: 24px; font-weight: 700;">4.9★</div>
+                                <div style="color: var(--color-text-secondary); font-size: 12px;">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Awards & Recognition -->
+        <section class="awards-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Awards & Recognition</h2>
+                    <p>Our commitment to excellence has been recognized by industry leaders</p>
+                </div>
+                <div class="awards-slider-wrapper">
+                    <div class="awards-slider" id="awards-slider">
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i data-lucide="trophy" size="40"></i>
+                            </div>
+                            <h4 style="color: var(--color-text);">Best Digital Agency 2024</h4>
+                            <p style="color: var(--color-text-secondary);">Web Excellence Awards</p>
+                            <span class="award-year">2024</span>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i data-lucide="star" size="40"></i>
+                            </div>
+                            <h4 style="color: var(--color-text);">Innovation in Design</h4>
+                            <p style="color: var(--color-text-secondary);">Creative Industry Awards</p>
+                            <span class="award-year">2024</span>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i data-lucide="award" size="40"></i>
+                            </div>
+                            <h4 style="color: var(--color-text);">Top UX/UI Agency</h4>
+                            <p style="color: var(--color-text-secondary);">Design Excellence Summit</p>
+                            <span class="award-year">2023</span>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i data-lucide="medal" size="40"></i>
+                            </div>
+                            <h4 style="color: var(--color-text);">Outstanding Web Development</h4>
+                            <p style="color: var(--color-text-secondary);">Tech Innovation Awards</p>
+                            <span class="award-year">2023</span>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i data-lucide="crown" size="40"></i>
+                            </div>
+                            <h4 style="color: var(--color-text);">Agency of the Year</h4>
+                            <p style="color: var(--color-text-secondary);">Digital Marketing Awards</p>
+                            <span class="award-year">2022</span>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i data-lucide="gem" size="40"></i>
+                            </div>
+                            <h4 style="color: var(--color-text);">Excellence in Branding</h4>
+                            <p style="color: var(--color-text-secondary);">Brand Design Awards</p>
+                            <span class="award-year">2022</span>
+                        </div>
+                        <!-- Duplicate for seamless loop -->
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i data-lucide="trophy" size="40"></i>
+                            </div>
+                            <h4 style="color: var(--color-text);">Best Digital Agency 2024</h4>
+                            <p style="color: var(--color-text-secondary);">Web Excellence Awards</p>
+                            <span class="award-year">2024</span>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i data-lucide="star" size="40"></i>
+                            </div>
+                            <h4 style="color: var(--color-text);">Innovation in Design</h4>
+                            <p style="color: var(--color-text-secondary);">Creative Industry Awards</p>
+                            <span class="award-year">2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="section" style="background: linear-gradient(135deg, rgba(147, 51, 234, 0.1), rgba(200, 29, 85, 0.1));">
+            <div class="container text-center">
+                <h2 style="margin-bottom: 24px; color: var(--color-text);">Ready to Start Your Project?</h2>
+                <p style="font-size: 18px; max-width: 600px; margin: 0 auto 40px; color: var(--color-text-secondary);">
+                    Let's discuss your vision and create something extraordinary together. Our team is ready to bring your ideas to life.
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="contact.html" class="btn btn-primary cursor-grow">Schedule a Call</a>
+                    <a href="contact.html" class="btn btn-outline cursor-grow">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4 style="color: var(--color-text);">BVM Digital Craftsmanship</h4>
+                    <p style="color: var(--color-text-secondary);">We craft unforgettable digital experiences that drive results, establish brands, and define industries for our clients.</p>
+                    <div class="social-links">
+                        <a href="#" class="cursor-grow"><i data-lucide="linkedin"></i></a>
+                        <a href="#" class="cursor-grow"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="cursor-grow"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="cursor-grow"><i data-lucide="dribbble"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 style="color: var(--color-text);">Services</h4>
+                    <a href="services.html">Web Design & UX</a>
+                    <a href="services.html">Web Development</a>
+                    <a href="services.html">Branding & Identity</a>
+                    <a href="services.html">SaaS & App Design</a>
+                </div>
+                <div class="footer-section">
+                    <h4 style="color: var(--color-text);">Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="projects.html">Our Work</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="appointment.html">Book Appointment</a>
+                </div>
+                <div class="footer-section">
+                    <h4 style="color: var(--color-text);">Ready to Start?</h4>
+                    <p style="color: var(--color-text-secondary);">Let's discuss your project and bring your vision to life.</p>
+                    <a href="appointment.html" class="btn btn-primary">Schedule a Call</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BVM. All rights reserved. | Crafting digital excellence since 2020</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Shared JavaScript functionality
+        (function() {
+            lucide.createIcons();
+            gsap.registerPlugin(ScrollTrigger);
+
+            function initCursor() {
+                const cursor = document.querySelector('.cursor');
+                const growElements = document.querySelectorAll('.cursor-grow');
+                document.addEventListener('mousemove', e => {
+                    gsap.to(cursor, { duration: 0.4, x: e.clientX, y: e.clientY, ease: 'power3.out' });
+                });
+                growElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+                });
+            }
+
+            function initMobileMenu() {
+                const toggle = document.querySelector('.mobile-menu-toggle');
+                const menu = document.querySelector('.mobile-menu');
+                
+                if (toggle && menu) {
+                    toggle.addEventListener('click', () => {
+                        menu.classList.toggle('active');
+                        toggle.classList.toggle('active');
+                    });
+                    
+                    menu.querySelectorAll('a').forEach(link => {
+                        link.addEventListener('click', () => {
+                            menu.classList.remove('active');
+                            toggle.classList.remove('active');
+                        });
+                    });
+                }
+            }
+
+            function initAwardsSlider() {
+                const slider = document.querySelector('.awards-slider');
+                if (slider) {
+                    // Pause on hover
+                    slider.addEventListener('mouseenter', () => {
+                        slider.style.animationPlayState = 'paused';
+                    });
+                    slider.addEventListener('mouseleave', () => {
+                        slider.style.animationPlayState = 'running';
+                    });
+                }
+            }
+
+            function initThemeToggle() {
+                const themeToggle = document.getElementById('themeToggle');
+                const body = document.body;
+                const preloader = document.querySelector('.preloader');
+                
+                // Get saved theme or default to dark
+                const savedTheme = localStorage.getItem('theme') || 'dark';
+                
+                // Apply saved theme
+                if (savedTheme === 'light') {
+                    body.setAttribute('data-theme', 'light');
+                    themeToggle.classList.remove('dark');
+                    themeToggle.classList.add('light');
+                } else {
+                    body.removeAttribute('data-theme');
+                    themeToggle.classList.remove('light');
+                    themeToggle.classList.add('dark');
+                }
+                
+                // Apply theme to preloader
+                if (preloader) {
+                    preloader.style.backgroundColor = savedTheme === 'light' ? '#ffffff' : '#0D0D0D';
+                }
+                
+                // Theme toggle click handler
+                themeToggle.addEventListener('click', () => {
+                    const currentTheme = body.getAttribute('data-theme');
+                    
+                    if (currentTheme === 'light') {
+                        // Switch to dark theme
+                        body.removeAttribute('data-theme');
+                        themeToggle.classList.remove('light');
+                        themeToggle.classList.add('dark');
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        // Switch to light theme
+                        body.setAttribute('data-theme', 'light');
+                        themeToggle.classList.remove('dark');
+                        themeToggle.classList.add('light');
+                        localStorage.setItem('theme', 'light');
+                    }
+                    
+                    // Refresh Lucide icons after theme change
+                    if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                        try {
+                            lucide.createIcons();
+                        } catch (error) {
+                            console.log('Lucide icons refresh skipped:', error.message);
+                        }
+                    }
+                });
+            }
+
+            // CRITICAL: Force visibility function for all content (IMPROVED)
+            function forceVisibility() {
+                // Handle sections and headers
+                const sections = document.querySelectorAll('.section, .section-header, .section-header h2, .section-header p');
+                sections.forEach(el => {
+                    el.style.opacity = '1';
+                    el.style.visibility = 'visible';
+                });
+                
+                // Handle grids specifically
+                const grids = document.querySelectorAll('.grid');
+                grids.forEach(grid => {
+                    grid.style.opacity = '1';
+                    grid.style.visibility = 'visible';
+                    grid.style.display = 'grid';
+                });
+                
+                // Handle cards specifically
+                const cards = document.querySelectorAll('.card');
+                cards.forEach(card => {
+                    card.style.opacity = '1';
+                    card.style.visibility = 'visible';
+                    // Don't force display property - let CSS handle it
+                });
+                
+                // Handle other content
+                const otherElements = document.querySelectorAll('.grid > div, .award-item');
+                otherElements.forEach(el => {
+                    el.style.opacity = '1';
+                    el.style.visibility = 'visible';
+                });
+            }
+
+            function initScrollAnimations() {
+                // Force visibility first
+                forceVisibility();
+                
+                // Enhanced scroll animations for about page elements (with fallback)
+                const sections = gsap.utils.toArray('.section');
+                sections.forEach(section => {
+                    const cards = section.querySelectorAll('.card, .grid > div, .award-item');
+                    if (cards.length > 0) {
+                        // Ensure elements are visible before animating
+                        cards.forEach(card => {
+                            card.style.opacity = '1';
+                            card.style.visibility = 'visible';
+                        });
+                        
+                        gsap.from(cards, {
+                            scrollTrigger: {
+                                trigger: section,
+                                start: "top 85%",
+                                once: true,
+                                onEnter: () => {
+                                    // Additional visibility enforcement
+                                    cards.forEach(card => {
+                                        card.style.opacity = '1';
+                                        card.style.visibility = 'visible';
+                                    });
+                                }
+                            },
+                            y: 30,
+                            scale: 0.98,
+                            duration: 0.6,
+                            stagger: 0.1,
+                            ease: 'power2.out',
+                            onComplete: () => {
+                                // Ensure visibility after animation
+                                cards.forEach(card => {
+                                    card.style.opacity = '1';
+                                    card.style.visibility = 'visible';
+                                });
+                            }
+                        });
+                    }
+                });
+
+                // Animate timeline items (with visibility safeguards)
+                const timelineItems = document.querySelectorAll('[style*="position: relative"] > div[style*="border:"]');
+                timelineItems.forEach((item, index) => {
+                    // Force visibility first
+                    item.style.opacity = '1';
+                    item.style.visibility = 'visible';
+                    
+                    gsap.from(item, {
+                        scrollTrigger: {
+                            trigger: item,
+                            start: "top 90%",
+                            once: true,
+                            onEnter: () => {
+                                item.style.opacity = '1';
+                                item.style.visibility = 'visible';
+                            }
+                        },
+                        x: index % 2 === 0 ? -30 : 30,
+                        duration: 0.6,
+                        delay: index * 0.1,
+                        ease: 'power2.out',
+                        onComplete: () => {
+                            item.style.opacity = '1';
+                            item.style.visibility = 'visible';
+                        }
+                    });
+                });
+
+                // Animate section headers (with visibility safeguards)
+                const sectionHeaders = document.querySelectorAll('.section-header');
+                sectionHeaders.forEach(header => {
+                    // Force visibility for header and children
+                    header.style.opacity = '1';
+                    header.style.visibility = 'visible';
+                    Array.from(header.children).forEach(child => {
+                        child.style.opacity = '1';
+                        child.style.visibility = 'visible';
+                    });
+                    
+                    gsap.from(header.children, {
+                        scrollTrigger: {
+                            trigger: header,
+                            start: "top 85%",
+                            once: true,
+                            onEnter: () => {
+                                Array.from(header.children).forEach(child => {
+                                    child.style.opacity = '1';
+                                    child.style.visibility = 'visible';
+                                });
+                            }
+                        },
+                        y: 20,
+                        duration: 0.6,
+                        stagger: 0.1,
+                        ease: 'power2.out',
+                        onComplete: () => {
+                            Array.from(header.children).forEach(child => {
+                                child.style.opacity = '1';
+                                child.style.visibility = 'visible';
+                            });
+                        }
+                    });
+                });
+
+                // Animate stats/metrics
+                const stats = document.querySelectorAll('[style*="font-size: 24px"]');
+                stats.forEach((stat, index) => {
+                    gsap.from(stat, {
+                        scrollTrigger: {
+                            trigger: stat,
+                            start: "top 85%",
+                            once: true
+                        },
+                        textContent: 0,
+                        duration: 2,
+                        delay: index * 0.1,
+                        ease: 'power2.out',
+                        snap: { textContent: 1 },
+                        onUpdate: function() {
+                            const currentValue = this.targets()[0].textContent;
+                            if (currentValue.includes('%')) {
+                                this.targets()[0].textContent = Math.ceil(this.progress() * parseInt(currentValue)) + '%';
+                            } else if (currentValue.includes('★')) {
+                                this.targets()[0].textContent = (this.progress() * 4.9).toFixed(1) + '★';
+                            } else {
+                                this.targets()[0].textContent = Math.ceil(this.progress() * parseInt(currentValue));
+                            }
+                        }
+                    });
+                });
+            }
+
+            function initParallaxEffects() {
+                // Add subtle parallax effects to hero image
+                const heroImage = document.querySelector('img[alt="BVM Team"]');
+                if (heroImage) {
+                    gsap.to(heroImage, {
+                        scrollTrigger: {
+                            trigger: heroImage,
+                            start: "top bottom",
+                            end: "bottom top",
+                            scrub: 1
+                        },
+                        y: -50,
+                        ease: 'none'
+                    });
+                }
+            }
+
+            function initPreloader() {
+                const preloader = document.querySelector('.preloader');
+                const preloaderText = document.querySelector('.preloader-text');
+                
+                const tl = gsap.timeline();
+                tl.from(preloaderText, { duration: 1, y: 40, opacity: 0, ease: 'power3.out' })
+                  .to(preloader, { duration: 1, autoAlpha: 0, ease: 'power2.inOut', delay: 0.5 })
+                  .call(() => {
+                      document.body.classList.remove('is-loading');
+                      initScrollAnimations();
+                      initParallaxEffects();
+                  });
+            }
+
+            function initInteractiveElements() {
+                // Add hover effects to team cards and value cards
+                const interactiveCards = document.querySelectorAll('.card, [style*="background: var(--color-surface)"]');
+                interactiveCards.forEach(card => {
+                    card.addEventListener('mouseenter', () => {
+                        gsap.to(card, {
+                            y: -8,
+                            scale: 1.02,
+                            duration: 0.3,
+                            ease: 'power2.out'
+                        });
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        gsap.to(card, {
+                            y: 0,
+                            scale: 1,
+                            duration: 0.3,
+                            ease: 'power2.out'
+                        });
+                    });
+                });
+            }
+
+            // EMERGENCY FALLBACK MECHANISMS (as per memory specifications)
+            function emergencyVisibilityFallback() {
+                forceVisibility();
+            }
+            
+            // Set emergency fallbacks after 1 and 3 seconds
+            setTimeout(emergencyVisibilityFallback, 1000);
+            setTimeout(emergencyVisibilityFallback, 3000);
+            
+            // Immediate visibility enforcement
+            document.addEventListener('DOMContentLoaded', () => {
+                forceVisibility();
+            });
+
+            // Main initialization
+            window.addEventListener('load', () => {
+                // Force visibility immediately
+                forceVisibility();
+                
+                initThemeToggle();
+                initCursor();
+                initMobileMenu();
+                initAwardsSlider();
+                initInteractiveElements();
+                initPreloader();
+                
+                // Additional visibility check after all initialization
+                setTimeout(() => {
+                    forceVisibility();
+                }, 100);
+            });
+
+        })();
+    </script>
+</body>
+</html>

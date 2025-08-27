@@ -1,0 +1,23 @@
+# BVM Digital Craftsmanship - Robots.txt
+# www.robotstxt.org/
+
+User-agent: *
+Allow: /
+
+# Disallow specific files and directories
+Disallow: /private/
+Disallow: /admin/
+Disallow: /*.pdf$
+Disallow: /*?*
+
+# Allow specific files
+Allow: /styles.css
+Allow: /index.html
+Allow: /about.html
+Allow: /services.html
+Allow: /projects.html
+Allow: /contact.html
+Allow: /appointment.html
+
+# Sitemap location
+Sitemap: https://yourdomain.com/sitemap.xml

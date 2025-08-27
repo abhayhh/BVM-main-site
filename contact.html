@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | BVM Digital Craftsmanship</title>
+
+    <!-- Favicon and Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%239333ea;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23c81d55;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='url(%23grad1)'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='16' font-weight='bold' text-anchor='middle' fill='white'%3EBVM%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%239333ea;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23c81d55;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='10' y='10' width='160' height='160' rx='30' fill='url(%23grad1)'/%3E%3Ctext x='90' y='110' font-family='Arial,sans-serif' font-size='48' font-weight='bold' text-anchor='middle' fill='white'%3EBVM%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#9333ea">
+    <meta name="msapplication-TileColor" content="#9333ea">
+    <meta name="msapplication-TileImage" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cdefs%3E%3ClinearGradient id='grad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%239333ea;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23c81d55;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='8' y='8' width='128' height='128' rx='24' fill='url(%23grad1)'/%3E%3Ctext x='72' y='88' font-family='Arial,sans-serif' font-size='36' font-weight='bold' text-anchor='middle' fill='white'%3EBVM%3C/text%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Lucide Icons & GSAP -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* Logo Styles */
+        .logo {
+            font-family: var(--font-primary);
+            font-weight: 800;
+            font-size: 28px;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+            padding: 4px 0;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            text-decoration: none;
+        }
+        
+        .logo:hover {
+            transform: translateY(-1px);
+        }
+        
+        .logo-text {
+            background: linear-gradient(135deg, 
+                #9333ea 0%, 
+                #c81d55 50%, 
+                #3b82f6 100%);
+            background-size: 200% 200%;
+            animation: gradientFlow 4s ease-in-out infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            filter: drop-shadow(0 0 20px rgba(147, 51, 234, 0.3));
+        }
+        
+        .logo-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, 
+                rgba(147, 51, 234, 0.4), 
+                rgba(200, 29, 85, 0.4), 
+                rgba(59, 130, 246, 0.4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        @keyframes gradientFlow {
+            0%, 100% { 
+                background-position: 0% 50%; 
+                filter: drop-shadow(0 0 20px rgba(147, 51, 234, 0.3));
+            }
+            33% { 
+                background-position: 50% 0%; 
+                filter: drop-shadow(0 0 25px rgba(200, 29, 85, 0.4));
+            }
+            66% { 
+                background-position: 100% 50%; 
+                filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.3));
+            }
+        }
+        
+        @keyframes glow {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.6;
+                transform: scale(1.02);
+            }
+        }
+        
+        .contact-form {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+        }
+        
+        .contact-info-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            text-align: center;
+            height: 100%;
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(147, 51, 234, 0.1);
+            border: 2px solid rgba(147, 51, 234, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: var(--color-accent-purple);
+        }
+        
+        .office-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-lg);
+            padding: 30px;
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+        
+        .office-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .office-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--border-radius-md);
+            margin-bottom: 20px;
+        }
+        
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .faq-item {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-md);
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color var(--transition-normal);
+        }
+        
+        .faq-question:hover {
+            background: var(--color-surface-light);
+        }
+        
+        .faq-question h4 {
+            color: var(--color-text);
+            margin: 0;
+        }
+        
+        .faq-icon {
+            color: var(--color-accent-purple);
+            transition: transform var(--transition-normal);
+        }
+        
+        .faq-answer {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all var(--transition-normal);
+        }
+        
+        .faq-answer.open {
+            padding: 0 24px 24px;
+            max-height: 200px;
+        }
+        
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-secondary);
+            margin-top: 30px;
+        }
+        
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: var(--border-radius-md);
+            padding: 20px;
+            text-align: center;
+            color: var(--color-accent-green);
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .contact-form,
+            .contact-info-card,
+            .office-card {
+                padding: 30px 20px;
+            }
+            
+            .contact-methods {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .contact-icon {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 20px;
+            }
+            
+            .office-image {
+                height: 150px;
+                margin-bottom: 16px;
+            }
+            
+            .faq-question {
+                padding: 20px;
+            }
+            
+            .faq-question h4 {
+                font-size: 16px;
+            }
+            
+            .faq-answer {
+                padding: 0 20px;
+            }
+            
+            .faq-answer.open {
+                padding: 0 20px 20px;
+                max-height: 300px;
+            }
+            
+            .map-placeholder {
+                height: 250px;
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .contact-form,
+            .contact-info-card,
+            .office-card {
+                padding: 24px 16px;
+                border-radius: 16px;
+            }
+            
+            .contact-methods {
+                gap: 16px;
+            }
+            
+            .contact-icon {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 16px;
+            }
+            
+            .contact-info-card h3 {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+            
+            .contact-info-card p {
+                font-size: 14px;
+            }
+            
+            .office-card h3 {
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+            
+            .office-image {
+                height: 120px;
+                margin-bottom: 12px;
+            }
+            
+            .faq-item {
+                border-radius: 12px;
+                margin-bottom: 12px;
+            }
+            
+            .faq-question {
+                padding: 16px;
+            }
+            
+            .faq-question h4 {
+                font-size: 15px;
+            }
+            
+            .faq-answer {
+                padding: 0 16px;
+            }
+            
+            .faq-answer.open {
+                padding: 0 16px 16px;
+            }
+            
+            .faq-answer p {
+                font-size: 14px;
+            }
+            
+            .map-placeholder {
+                height: 200px;
+                margin-top: 16px;
+                border-radius: 12px;
+                font-size: 14px;
+            }
+            
+            .section {
+                padding: 40px 0;
+            }
+            
+            .section-header {
+                margin-bottom: 30px;
+            }
+            
+            .section-header h2 {
+                font-size: clamp(1.75rem, 7vw, 2rem);
+            }
+            
+            .section-header p {
+                font-size: 14px;
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .contact-info-card:hover,
+            .office-card:hover,
+            .faq-question:hover {
+                transform: none;
+                background: var(--color-surface-light);
+            }
+            
+            .contact-info-card:active,
+            .office-card:active {
+                transform: scale(0.98);
+                transition: transform 0.1s ease;
+            }
+            
+            .faq-question:active {
+                background: var(--color-surface-light);
+            }
+        }
+        
+        /* Landscape orientation on mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .contact-methods {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .section {
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+<body class="is-loading">
+
+    <div class="preloader">
+        <div class="preloader-text">BVM</div>
+    </div>
+
+    <div class="cursor"></div>
+    
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle cursor-grow" id="themeToggle" aria-label="Toggle theme">
+        <i data-lucide="sun" class="theme-icon sun-icon"></i>
+        <i data-lucide="moon" class="theme-icon moon-icon"></i>
+    </div>
+    
+    <header class="main-header">
+        <div class="container navbar">
+            <a href="index.html" class="logo cursor-grow">
+                <span class="logo-text" data-text="BVM">BVM</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="cursor-grow">Home</a>
+                <a href="about.html" class="cursor-grow">About</a>
+                <a href="services.html" class="cursor-grow">Services</a>
+                <a href="projects.html" class="cursor-grow">Projects</a>
+                <a href="appointment.html" class="cursor-grow">Book Now</a>
+                <a href="contact.html" class="cursor-grow active">Contact</a>
+            </nav>
+            <div class="mobile-menu-toggle cursor-grow">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="appointment.html">Book Now</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <main>
+        <section class="breadcrumb">
+            <div class="container">
+                <nav class="breadcrumb-nav">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Contact</span>
+                </nav>
+                <h1>Get in Touch</h1>
+                <p>Ready to start your project? Have questions about our services? We'd love to hear from you. Reach out using any of the methods below.</p>
+            </div>
+        </section>
+
+        <!-- Contact Methods -->
+        <section class="section">
+            <div class="container">
+                <div class="contact-methods">
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i data-lucide="mail" size="32"></i>
+                        </div>
+                        <h3>Email Us</h3>
+                        <p style="margin-bottom: 16px;">Drop us a line and we'll get back to you within 24 hours.</p>
+                        <a href="mailto:hello@bvm.com" style="color: var(--color-accent-purple); font-weight: 600;">hello@bvm.com</a>
+                    </div>
+                    
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i data-lucide="phone" size="32"></i>
+                        </div>
+                        <h3>Call Us</h3>
+                        <p style="margin-bottom: 16px;">Speak directly with our team during business hours.</p>
+                        <a href="tel:+1234567890" style="color: var(--color-accent-purple); font-weight: 600;">+1 (234) 567-8900</a>
+                    </div>
+                    
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i data-lucide="calendar" size="32"></i>
+                        </div>
+                        <h3>Book a Meeting</h3>
+                        <p style="margin-bottom: 16px;">Schedule a free consultation to discuss your project.</p>
+                        <a href="appointment.html" style="color: var(--color-accent-purple); font-weight: 600;">Schedule Now</a>
+                    </div>
+                    
+                    <div class="contact-info-card">
+                        <div class="contact-icon">
+                            <i data-lucide="message-circle" size="32"></i>
+                        </div>
+                        <h3>Live Chat</h3>
+                        <p style="margin-bottom: 16px;">Chat with us in real-time during business hours.</p>
+                        <button class="btn btn-outline" onclick="alert('Live chat would integrate with your preferred chat service')">Start Chat</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Communication Preferences Slider -->
+        <section class="comm-prefs-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How We Communicate</h2>
+                    <p>We adapt to your preferred communication style and ensure timely responses</p>
+                </div>
+                <div class="comm-slider-wrapper">
+                    <div class="comm-slider" id="comm-slider">
+                        <div class="comm-item">
+                            <div class="comm-icon">
+                                <i data-lucide="zap" size="36"></i>
+                            </div>
+                            <h4>Instant Response</h4>
+                            <p>Live chat and urgent inquiries</p>
+                            <div class="response-time">< 15 minutes</div>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-icon">
+                                <i data-lucide="mail" size="36"></i>
+                            </div>
+                            <h4>Email Support</h4>
+                            <p>Detailed project discussions</p>
+                            <div class="response-time">< 4 hours</div>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-icon">
+                                <i data-lucide="phone-call" size="36"></i>
+                            </div>
+                            <h4>Phone Calls</h4>
+                            <p>Complex consultations</p>
+                            <div class="response-time">< 24 hours</div>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-icon">
+                                <i data-lucide="video" size="36"></i>
+                            </div>
+                            <h4>Video Meetings</h4>
+                            <p>Project presentations</p>
+                            <div class="response-time">Scheduled</div>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-icon">
+                                <i data-lucide="slack" size="36"></i>
+                            </div>
+                            <h4>Slack/Teams</h4>
+                            <p>Ongoing collaboration</p>
+                            <div class="response-time">Real-time</div>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-icon">
+                                <i data-lucide="file-text" size="36"></i>
+                            </div>
+                            <h4>Project Updates</h4>
+                            <p>Weekly progress reports</p>
+                            <div class="response-time">Weekly</div>
+                        </div>
+                        <!-- Duplicate for seamless loop -->
+                        <div class="comm-item">
+                            <div class="comm-icon">
+                                <i data-lucide="zap" size="36"></i>
+                            </div>
+                            <h4>Instant Response</h4>
+                            <p>Live chat and urgent inquiries</p>
+                            <div class="response-time">< 15 minutes</div>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-icon">
+                                <i data-lucide="mail" size="36"></i>
+                            </div>
+                            <h4>Email Support</h4>
+                            <p>Detailed project discussions</p>
+                            <div class="response-time">< 4 hours</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form & Info -->
+        <section class="section" style="background-color: var(--color-surface);">
+            <div class="container">
+                <div class="grid grid-2" style="gap: 60px; align-items: start;">
+                    <!-- Contact Form -->
+                    <div>
+                        <h2 style="margin-bottom: 30px;">Send Us a Message</h2>
+                        <div class="contact-form">
+                            <form id="contact-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">First Name *</label>
+                                        <input type="text" class="form-input" name="firstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Last Name *</label>
+                                        <input type="text" class="form-input" name="lastName" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Email Address *</label>
+                                        <input type="email" class="form-input" name="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-input" name="phone">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Company</label>
+                                    <input type="text" class="form-input" name="company">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Subject *</label>
+                                    <select class="form-select" name="subject" required>
+                                        <option value="">Select a subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="project">New Project</option>
+                                        <option value="support">Support</option>
+                                        <option value="partnership">Partnership</option>
+                                        <option value="career">Career Opportunities</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Budget Range</label>
+                                    <select class="form-select" name="budget">
+                                        <option value="">Select budget range</option>
+                                        <option value="under-5k">Under $5,000</option>
+                                        <option value="5k-15k">$5,000 - $15,000</option>
+                                        <option value="15k-50k">$15,000 - $50,000</option>
+                                        <option value="50k-plus">$50,000+</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Message *</label>
+                                    <textarea class="form-textarea" name="message" placeholder="Tell us about your project, questions, or how we can help you..." required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary cursor-grow" style="width: 100%;">
+                                    Send Message
+                                </button>
+                                
+                                <div class="success-message" id="success-message">
+                                    <i data-lucide="check-circle" size="24" style="margin-right: 8px;"></i>
+                                    Thank you! Your message has been sent successfully. We'll get back to you within 24 hours.
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Office Information -->
+                    <div>
+                        <h2 style="margin-bottom: 30px;">Our Offices</h2>
+                        <div style="display: grid; gap: 30px;">
+                            <div class="office-card">
+                                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop" alt="New York Office" class="office-image">
+                                <h4>New York HQ</h4>
+                                <p style="color: var(--color-text-secondary); margin: 12px 0;">
+                                    123 Innovation Street<br>
+                                    New York, NY 10001<br>
+                                    United States
+                                </p>
+                                <p style="color: var(--color-accent-purple); font-weight: 600;">
+                                    <i data-lucide="clock" size="16" style="margin-right: 8px;"></i>
+                                    Mon-Fri: 9:00 AM - 6:00 PM EST
+                                </p>
+                            </div>
+                            
+                            <div class="office-card">
+                                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop" alt="London Office" class="office-image">
+                                <h4>London Office</h4>
+                                <p style="color: var(--color-text-secondary); margin: 12px 0;">
+                                    45 Creative Lane<br>
+                                    London EC2A 4DP<br>
+                                    United Kingdom
+                                </p>
+                                <p style="color: var(--color-accent-purple); font-weight: 600;">
+                                    <i data-lucide="clock" size="16" style="margin-right: 8px;"></i>
+                                    Mon-Fri: 9:00 AM - 5:00 PM GMT
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- Map Placeholder -->
+                        <div class="map-placeholder">
+                            <div style="text-align: center;">
+                                <i data-lucide="map-pin" size="48" style="color: var(--color-accent-purple); margin-bottom: 16px;"></i>
+                                <p>Interactive map would be embedded here<br>using Google Maps or similar service</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Get quick answers to common questions about our services and process</p>
+                </div>
+                
+                <div style="max-width: 800px; margin: 0 auto;">
+                    <div class="faq-item">
+                        <div class="faq-question cursor-grow">
+                            <h4>How long does a typical project take?</h4>
+                            <i data-lucide="chevron-down" class="faq-icon" size="20"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Project timelines vary based on scope and complexity. A simple website typically takes 4-6 weeks, while complex web applications can take 3-6 months. We'll provide a detailed timeline during our initial consultation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question cursor-grow">
+                            <h4>What's included in your web design service?</h4>
+                            <i data-lucide="chevron-down" class="faq-icon" size="20"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Our web design service includes user research, wireframing, visual design, responsive design for all devices, and interactive prototypes. We also provide design systems and style guides for future consistency.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question cursor-grow">
+                            <h4>Do you provide ongoing support after launch?</h4>
+                            <i data-lucide="chevron-down" class="faq-icon" size="20"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! We offer various support packages including technical maintenance, content updates, performance monitoring, and feature enhancements. Support terms are customized based on your needs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question cursor-grow">
+                            <h4>What information do you need to get started?</h4>
+                            <i data-lucide="chevron-down" class="faq-icon" size="20"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We'll need to understand your business goals, target audience, project requirements, timeline, and budget. Any existing brand materials, competitor examples, or inspiration also helps us get started quickly.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question cursor-grow">
+                            <h4>Can you work with our existing team?</h4>
+                            <i data-lucide="chevron-down" class="faq-icon" size="20"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutely! We frequently collaborate with in-house teams, other agencies, and freelancers. We're flexible and can adapt our process to work seamlessly with your existing workflows and team structure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>BVM Digital Craftsmanship</h4>
+                    <p>We craft unforgettable digital experiences that drive results, establish brands, and define industries for our clients.</p>
+                    <div class="social-links">
+                        <a href="#" class="cursor-grow"><i data-lucide="linkedin"></i></a>
+                        <a href="#" class="cursor-grow"><i data-lucide="twitter"></i></a>
+                        <a href="#" class="cursor-grow"><i data-lucide="instagram"></i></a>
+                        <a href="#" class="cursor-grow"><i data-lucide="dribbble"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <a href="services.html">Web Design & UX</a>
+                    <a href="services.html">Web Development</a>
+                    <a href="services.html">Branding & Identity</a>
+                    <a href="services.html">SaaS & App Design</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="about.html">About Us</a>
+                    <a href="projects.html">Our Work</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="appointment.html">Book Appointment</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Ready to Start?</h4>
+                    <p>Let's discuss your project and bring your vision to life.</p>
+                    <a href="appointment.html" class="btn btn-primary">Schedule a Call</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BVM. All rights reserved. | Crafting digital excellence since 2020</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            lucide.createIcons();
+            gsap.registerPlugin(ScrollTrigger);
+
+            function initCursor() {
+                const cursor = document.querySelector('.cursor');
+                const growElements = document.querySelectorAll('.cursor-grow');
+                document.addEventListener('mousemove', e => {
+                    gsap.to(cursor, { duration: 0.4, x: e.clientX, y: e.clientY, ease: 'power3.out' });
+                });
+                growElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+                });
+            }
+
+            function initMobileMenu() {
+                const toggle = document.querySelector('.mobile-menu-toggle');
+                const menu = document.querySelector('.mobile-menu');
+                
+                toggle.addEventListener('click', () => {
+                    menu.classList.toggle('active');
+                    toggle.classList.toggle('active');
+                });
+                
+                menu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        menu.classList.remove('active');
+                        toggle.classList.remove('active');
+                    });
+                });
+            }
+
+            function initThemeToggle() {
+                const themeToggle = document.getElementById('themeToggle');
+                const body = document.body;
+                const preloader = document.querySelector('.preloader');
+                
+                // Get saved theme or default to dark
+                const savedTheme = localStorage.getItem('theme') || 'dark';
+                
+                // Apply saved theme
+                if (savedTheme === 'light') {
+                    body.setAttribute('data-theme', 'light');
+                    themeToggle.classList.remove('dark');
+                    themeToggle.classList.add('light');
+                } else {
+                    body.removeAttribute('data-theme');
+                    themeToggle.classList.remove('light');
+                    themeToggle.classList.add('dark');
+                }
+                
+                // Apply theme to preloader
+                if (preloader) {
+                    preloader.style.backgroundColor = savedTheme === 'light' ? '#ffffff' : '#0D0D0D';
+                }
+                
+                // Theme toggle click handler
+                themeToggle.addEventListener('click', () => {
+                    const currentTheme = body.getAttribute('data-theme');
+                    
+                    if (currentTheme === 'light') {
+                        // Switch to dark theme
+                        body.removeAttribute('data-theme');
+                        themeToggle.classList.remove('light');
+                        themeToggle.classList.add('dark');
+                        localStorage.setItem('theme', 'dark');
+                    } else {
+                        // Switch to light theme
+                        body.setAttribute('data-theme', 'light');
+                        themeToggle.classList.remove('dark');
+                        themeToggle.classList.add('light');
+                        localStorage.setItem('theme', 'light');
+                    }
+                    
+                    // Refresh Lucide icons after theme change
+                    if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                        try {
+                            lucide.createIcons();
+                        } catch (error) {
+                            console.log('Lucide icons refresh skipped:', error.message);
+                        }
+                    }
+                });
+            }
+
+            function initFAQ() {
+                const faqQuestions = document.querySelectorAll('.faq-question');
+                faqQuestions.forEach(question => {
+                    question.addEventListener('click', () => {
+                        const faqItem = question.parentElement;
+                        const answer = faqItem.querySelector('.faq-answer');
+                        
+                        // Close all other FAQ items
+                        document.querySelectorAll('.faq-item').forEach(item => {
+                            if (item !== faqItem) {
+                                item.classList.remove('open');
+                                item.querySelector('.faq-answer').classList.remove('open');
+                            }
+                        });
+                        
+                        // Toggle current item
+                        faqItem.classList.toggle('open');
+                        answer.classList.toggle('open');
+                    });
+                });
+            }
+
+            function initContactForm() {
+                const form = document.getElementById('contact-form');
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    // Show success message
+                    document.getElementById('success-message').classList.add('show');
+                    
+                    // Reset form
+                    form.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('success-message').classList.remove('show');
+                    }, 5000);
+                });
+            }
+
+            function initScrollAnimations() {
+                const sections = gsap.utils.toArray('.section');
+                sections.forEach(section => {
+                    const cards = section.querySelectorAll('.contact-info-card, .office-card, .faq-item');
+                    if (cards.length > 0) {
+                        gsap.from(cards, {
+                            scrollTrigger: {
+                                trigger: section,
+                                start: "top 85%",
+                                once: true
+                            },
+                            autoAlpha: 0,
+                            y: 50,
+                            duration: 0.8,
+                            stagger: 0.1,
+                            ease: 'power3.out'
+                        });
+                    }
+                });
+            }
+
+            function initPreloader() {
+                const preloader = document.querySelector('.preloader');
+                
+                const tl = gsap.timeline();
+                tl.from('.preloader-text', { duration: 1, y: 40, opacity: 0, ease: 'power3.out' })
+                  .to(preloader, { duration: 1, autoAlpha: 0, ease: 'power2.inOut', delay: 0.5 })
+                  .call(() => {
+                      document.body.classList.remove('is-loading');
+                      initScrollAnimations();
+                  });
+            }
+
+            window.addEventListener('load', () => {
+                initThemeToggle();
+                initCursor();
+                initMobileMenu();
+                initFAQ();
+                initContactForm();
+                initPreloader();
+            });
+
+        })();
+    </script>
+</body>
+</html>
